@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Will You Be My Valentine? 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif;}
+body{height:100vh; overflow:hidden; background:linear-gradient(135deg,#ff758c,#ff7eb3,#ff4e8e); display:flex; justify-content:center; align-items:center; text-align:center; color:white;}
+body::before{content:"💖 💕 💗 💓 💞"; font-size:40px; position:absolute; width:100%; top:0; left:0; animation: floatHearts 12s linear infinite; opacity:0.15;}
+@keyframes floatHearts{from{transform:translateY(100vh);}to{transform:translateY(-100vh);}}
+
+.container{z-index:2; position:relative;}
+.gift{font-size:80px; cursor:pointer; transition: transform .5s;}
+.gift:hover{transform: scale(1.2) rotate(10deg);}
+.hidden{ display:none; }
+h1{ margin-top:20px; font-size:32px; }
+.buttons{ margin-top:25px; }
+button{ padding:12px 30px; margin:10px; border:none; border-radius:30px; font-size:18px; cursor:pointer; transition:.3s; }
+#yesBtn{ background:white; color:#ff4e8e; font-weight:bold; }
+#noBtn{ background:#ff2e63; color:white; }
+button:hover{ transform:scale(1.1); }
+.music-btn{position:absolute; top:20px; right:20px; background:white; color:#ff4e8e; border:none; border-radius:50%; width:45px; height:45px; font-size:20px; cursor:pointer; z-index:10;}
+
+/* Stickers around question */
+.stickers{position:absolute; width:100%; height:100%; pointer-events:none;}
+.sticker{position:absolute; width:50px; height:50px; animation: floatSticker linear infinite alternate;}
+@keyframes floatSticker{0%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(15px) rotate(15deg);}100%{transform:translateY(0) rotate(-10deg);}}
+
+/* Celebration page */
+.celebration{position:absolute; width:100%; height:100%; background:linear-gradient(135deg,#ff4e8e,#ff758c); display:flex; flex-direction:column; justify-content:center; align-items:center; text-align:center; padding:20px;}
+.quote{font-size:28px; margin-bottom:20px; min-height:60px;}
+
+/* Slideshow */
+.slideshow{position:relative; width:300px; height:300px; margin-top:20px; overflow:hidden; border-radius:20px; box-shadow:0 10px 25px rgba(0,0,0,0.3);}
+.slide{position:absolute; width:100%; height:100%; opacity:0; transform:scale(1); transition: opacity 1s ease-in-out, transform 1s ease-in-out;}
+.slide.active{opacity:1; transform:scale(1.05);}
+.slide img{width:100%; height:100%; object-fit:cover; border-radius:20px;}
+
+/* Confetti */
+.confetti{font-size:50px; position:absolute; animation: confetti 3s linear infinite;}
+@keyframes confetti{from{transform:translateY(-100px);}to{transform:translateY(100vh);}}
+
+/* Side Cartoons on celebration */
+.side-cartoons{position:absolute; width:100%; height:100%; pointer-events:none;}
+.cartoon{position:absolute; top:10%; font-size:30px; animation: floatSide 3s ease-in-out infinite alternate;}
+@keyframes floatSide{0%{transform:translateY(0) rotate(0deg);}50%{transform:translateY(15px) rotate(10deg);}100%{transform:translateY(0) rotate(-5deg);}}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+  <source src="music.mp3" type="audio/mp3">
+</audio>
+<button class="music-btn" id="musicToggle">🔊</button>
+
+<div class="container">
+  <div id="gift" class="gift">🎁</div>
+  <h1 id="question" class="hidden">Will You Be My Valentine? 💖</h1>
+  <div class="buttons hidden" id="buttons">
+    <button id="yesBtn">Yes 💗</button>
+    <button id="noBtn">No 🙈</button>
+  </div>
+
+  <!-- Stickers around question -->
+  <div class="stickers">
+    <img src="peachcat1.png" class="sticker" style="top:10%; left:5%; animation-duration:4s;">
+    <img src="peachcat2.png" class="sticker" style="top:20%; right:10%; animation-duration:5s;">
+    <img src="peachcat3.png" class="sticker" style="top:50%; left:70%; animation-duration:6s;">
+    <img src="peachcat4.png" class="sticker" style="top:70%; right:20%; animation-duration:3s;">
+  </div>
+</div>
+
+<script>
+const gift=document.getElementById("gift");
+const question=document.getElementById("question");
+const buttons=document.getElementById("buttons");
+const yesBtn=document.getElementById("yesBtn");
+const noBtn=document.getElementById("noBtn");
+const bgMusic=document.getElementById("bgMusic");
+const musicToggle=document.getElementById("musicToggle");
+
+let noClickCount=0;
+let musicPlaying=false;
+
+/* Gift click */
+gift.addEventListener("click",()=>{
+  gift.textContent="💖";
+  question.classList.remove("hidden");
+  buttons.classList.remove("hidden");
+  if(!musicPlaying){bgMusic.play(); musicPlaying=true;}
+});
+
+/* No button logic */
+const noTexts=["Are you sure? 🥺","Think again...","Don't break my heart 😢","Pretty please? 💕","Last chance? 💖"];
+noBtn.addEventListener("click",()=>{
+  noClickCount++;
+  yesBtn.style.transform=`scale(${1 + noClickCount*0.2})`;
+  if(noClickCount<noTexts.length){noBtn.textContent=noTexts[noClickCount-1];}else{noBtn.style.display="none";}
+});
+
+/* Yes button logic */
+yesBtn.addEventListener("click",()=>{
+document.body.innerHTML=`
+<audio src="music.mp3" autoplay loop></audio>
+<div class="celebration">
+  <div class="confetti">🎉</div>
+  <div class="confetti" style="left:30%; animation-duration:4s;">💖</div>
+  <div class="confetti" style="left:60%; animation-duration:5s;">💕</div>
+  <div class="quote" id="quote"></div>
+
+  <div class="side-cartoons">
+    <div class="cartoon">🐱</div>
+    <div class="cartoon" style="left:20%; animation-duration:4s;">🐾</div>
+    <div class="cartoon" style="left:70%; animation-duration:5s;">💌</div>
+    <div class="cartoon" style="left:50%; animation-duration:6s;">✨</div>
+    <div class="cartoon" style="left:80%; animation-duration:3s;">🌸</div>
+  </div>
+
+  <div class="slideshow">
+    <div class="slide"><img src="photo1.jpg"></div>
+    <div class="slide"><img src="photo2.jpg"></div>
+    <div class="slide"><img src="photo3.jpg"></div>
+    <div class="slide"><img src="photo4.jpg"></div>
+    <div class="slide"><img src="photo5.jpg"></div>
+    <div class="slide"><img src="photo6.jpg"></div>
+    <div class="slide"><img src="photo7.jpg"></div>
+    <div class="slide"><img src="photo8.jpg"></div>
+    <div class="slide"><img src="photo9.jpg"></div>
+  </div>
+</div>
+`;
+
+/* Typing effect for quote */
+const quoteText="“In a world full of temporary things, you are my forever. ❤️”";
+let qIndex=0;
+const quoteEl=document.getElementById("quote");
+function typeQuote(){if(qIndex<quoteText.length){quoteEl.innerHTML+=quoteText[qIndex];qIndex++;setTimeout(typeQuote,50);}}
+typeQuote();
+
+/* Slideshow */
+let slides=document.querySelectorAll(".slide");
+let currentIndex=0;
+slides[currentIndex].classList.add("active");
+setInterval(()=>{
+  slides[currentIndex].classList.remove("active");
+  currentIndex=(currentIndex+1)%slides.length;
+  slides[currentIndex].classList.add("active");
+},3000);
+});
+
+/* Music toggle */
+musicToggle.addEventListener("click",()=>{
+  if(musicPlaying){bgMusic.pause(); musicToggle.textContent="🔇"; musicPlaying=false;}
+  else{bgMusic.play(); musicToggle.textContent="🔊"; musicPlaying=true;}
+});
+</script>
+</body>
+</html>
